@@ -9,7 +9,7 @@ from Main import VoiceAssistant
 class VoiceAssistantGUI:
     def __init__(self, root):
         self.root = root
-        self.root.title("AbleVoice – AI Voice Assistant")
+        self.root.title("VoiceCare AI – AI Voice Assistant")
         self.root.geometry("560x700")
         self.root.resizable(False, False)
 
@@ -28,7 +28,7 @@ class VoiceAssistantGUI:
     def setup_ui(self):
         ttk.Label(
             self.root,
-            text="AbleVoice – AI Voice Assistant",
+            text="VoiceCare AI – AI Voice Assistant",
             font=("Helvetica", 16, "bold")
         ).pack(pady=10)
 
@@ -52,7 +52,7 @@ class VoiceAssistantGUI:
             font=("Helvetica", 11)
         )
         self.chat_box.pack(padx=10)
-        self.chat_box.insert(tk.END, "AbleVoice: Hello! How can I help you today?\n\n")
+        self.chat_box.insert(tk.END, "VoiceCare AI: Hello! How can I help you today?\n\n")
 
         self.input_box = ttk.Entry(
             self.root,
@@ -153,7 +153,7 @@ class VoiceAssistantGUI:
 
         elif "joke" in q:
             response = self.assistant.tell_joke()
-            self.chat_box.insert(tk.END, "AbleVoice: ")
+            self.chat_box.insert(tk.END, "VoiceCare AI: ")
             self.type_effect(response + "\n\n")
 
         elif "whatsapp" in q:
@@ -163,12 +163,12 @@ class VoiceAssistantGUI:
             self.assistant.use_ai(query)
 
         elif q in ["exit", "stop", "close"]:
-            self.update_chat("AbleVoice: Goodbye! 👋\n")
+            self.update_chat("VoiceCare AI: Goodbye! 👋\n")
             self.root.after(1000, self.root.destroy)
 
         else:
             response = self.assistant.chat(query)
-            self.chat_box.insert(tk.END, "AbleVoice: ")
+            self.chat_box.insert(tk.END, "VoiceCare AI: ")
             self.type_effect(response + "\n\n")
 
         self.status_label.config(text="Status: Idle")
@@ -192,10 +192,10 @@ class VoiceAssistantGUI:
                 self.root.after(0, lambda: self.process_text())
 
             except sr.UnknownValueError:
-                self.update_chat("AbleVoice: Sorry, I couldn't understand.\n\n")
+                self.update_chat("VoiceCare AI: Sorry, I couldn't understand.\n\n")
 
             except sr.RequestError:
-                self.update_chat("AbleVoice: Voice service unavailable.\n\n")
+                self.update_chat("VoiceCare AI: Voice service unavailable.\n\n")
 
             finally:
                 self.status_label.config(text="Status: Idle")
@@ -217,7 +217,7 @@ class VoiceAssistantGUI:
     def save_conversation(self):
         with open("ablevoice_conversation.txt", "w", encoding="utf-8") as file:
             file.write(self.chat_box.get("1.0", tk.END))
-        self.update_chat("AbleVoice: Conversation saved successfully.\n\n")
+        self.update_chat("VoiceCare AI: Conversation saved successfully.\n\n")
 
 
 
